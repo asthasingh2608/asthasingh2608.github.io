@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fashion Videographer & Photographer</title>
+<meta name="description" content="Fashion films, photography and campaigns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--fg:#f1ede6;--mute:#8d8a84;--acc:#c9a24b;--line:#262628}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:300 16px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:20px 5vw;z-index:20;mix-blend-mode:difference;color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+nav div{display:flex;gap:26px}
+.hero{height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 9vh;overflow:hidden;background:radial-gradient(circle at 70% 25%,#2b2317,#0b0b0c 70%)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--bg))}
+.hero>*:not(video){position:relative;z-index:1}
+h1,h2,.serif{font-family:"Instrument Serif",serif;font-weight:400}
+h1{font-size:clamp(52px,12vw,180px);line-height:.92;letter-spacing:-.02em}
+h1 em,h2 em{color:var(--acc)}
+.hero p{margin-top:20px;color:var(--mute);max-width:46ch}
+section{padding:12vh 5vw}
+h2{font-size:clamp(34px,5vw,68px);line-height:1.05;margin-bottom:32px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{background:none;border:1px solid var(--line);color:var(--mute);padding:8px 18px;border-radius:99px;font:inherit;font-size:13px;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.card{position:relative;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(160deg,#1e1b17,#101010);cursor:pointer;border-radius:3px}
+.card video,.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover video,.card:hover img{transform:scale(1.04)}
+.card .cap{position:absolute;inset:auto 0 0;padding:60px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.cap small{color:var(--acc);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.cap h3{font:400 26px/1.1 "Instrument Serif",serif}
+.about{display:grid;gap:48px;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media(min-width:900px){.about{grid-template-columns:1.2fr 1fr}.grid .card:nth-child(7n+1){grid-column:span 2;aspect-ratio:auto}}
+.about p{color:#cfcbc3;margin-bottom:16px;max-width:60ch}
+.steps{list-style:none;padding:0}
+.steps li{padding:18px 0;border-bottom:1px solid var(--line)}
+.steps b{display:block;font:400 24px "Instrument Serif",serif}
+.steps span{color:var(--mute);font-size:14px}
+.contact{text-align:center;border-top:1px solid var(--line)}
+.contact a.big{font:400 clamp(30px,6vw,80px)/1.1 "Instrument Serif",serif;border-bottom:1px solid var(--acc)}
+.contact p{margin-top:28px;color:var(--mute)}
+.lb{position:fixed;inset:0;background:rgba(5,5,5,.94);z-index:50;display:none;align-items:center;justify-content:center;padding:4vw}
+.lb.on{display:flex}
+.lb video,.lb iframe,.lb img{max-width:100%;max-height:82vh;width:min(100%,1100px);aspect-ratio:16/9;border:0;background:#000;object-fit:contain}
+.lb img{aspect-ratio:auto;width:auto}
+.lb .x{position:absolute;top:18px;right:5vw;font-size:30px;cursor:pointer;background:none;border:0;color:var(--fg)}
+.lb .t{position:absolute;bottom:4vh;left:5vw;right:5vw;color:var(--mute);font-size:14px}
+.idea{color:var(--fg);margin:8px 0 2px;font-size:16px}
+.roles{display:flex;flex-wrap:wrap;gap:6px 14px;font:400 clamp(24px,4vw,52px)/1.2 "Instrument Serif",serif;color:var(--mute)}
+.roles span:not(:last-child)::after{content:"·";margin-left:14px;color:var(--acc)}
+.roles-sec{padding:6vh 5vw 0}
+.lb .t b{color:var(--fg);font:400 22px "Instrument Serif",serif;margin-right:10px}
+</style>
+</head>
+<body>
+<nav><a href="#top" id="navName"></a><div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero" id="top">
+  <video id="heroVid" muted loop playsinline autoplay></video>
+  <h1>Fashion,<br><em>in motion.</em></h1>
+  <p id="tagline"></p>
+</header>
+
+<section class="roles-sec"><div class="roles" id="roles"></div></section>
+
+<section id="work">
+  <h2>Selected <em>work</em></h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="about">
+  <div><h2>About</h2><div id="aboutText"></div></div>
+  <ul class="steps" id="journey"></ul>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's make <em>something.</em></h2>
+  <a class="big" id="mail"></a>
+  <p><a id="insta" target="_blank" rel="noopener">Instagram ↗</a></p>
+</section>
+
+<div class="lb" id="lb"><button class="x" aria-label="Close">×</button><div id="stage"></div><div class="t" id="lbT"></div></div>
+
+<script src="projects.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.title=SITE.name+" | Fashion Videographer & Photographer";
+$("roles").innerHTML=SITE.roles.map(r=>`<span>${r}</span>`).join("");
+$("navName").textContent=SITE.name;
+$("tagline").textContent=SITE.tagline;
+$("aboutText").innerHTML=SITE.about.map(t=>`<p>${t}</p>`).join("");
+$("journey").innerHTML=SITE.journey.map(j=>`<li><b>${j[0]}</b><span>${j[1]}</span></li>`).join("");
+$("mail").textContent=SITE.email;$("mail").href="mailto:"+SITE.email;
+$("insta").href=SITE.instagram;
+
+const hv=$("heroVid");
+if(SITE.heroVideo&&!calm){hv.src=SITE.heroVideo;hv.onerror=()=>hv.remove()}else hv.remove();
+
+const labels={all:"All",film:"Films",photo:"Photography",ai:"AI campaigns"};
+let current="all";
+function drawFilters(){
+  const types=["all",...new Set(PROJECTS.map(p=>p.type))];
+  $("filters").innerHTML=types.map(t=>`<button class="${t===current?"on":""}" data-t="${t}">${labels[t]||t}</button>`).join("");
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  const v=e.target; if(calm)return;
+  e.isIntersecting?v.play().catch(()=>{}):v.pause();
+}),{threshold:.5});
+
+function drawGrid(){
+  const g=$("grid");g.innerHTML="";
+  PROJECTS.map((p,i)=>[p,i]).filter(([p])=>current==="all"||p.type===current).forEach(([p,i])=>{
+    const c=document.createElement("div");c.className="card";
+    let media="";
+    if(p.preview){media=`<video muted loop playsinline preload="metadata" ${p.poster?`poster="${p.poster}"`:""} src="${p.preview}"></video>`}
+    else if(p.poster){media=`<img loading="lazy" src="${p.poster}" alt="${p.title}">`}
+    c.innerHTML=media+`<div class="cap"><small>${p.brand} · ${p.year}</small><h3>${p.title}</h3></div>`;
+    c.onclick=()=>openLb(i);
+    g.appendChild(c);
+    const v=c.querySelector("video");if(v)io.observe(v);
+  });
+}
+$("filters").onclick=e=>{const t=e.target.dataset.t;if(!t)return;current=t;drawFilters();drawGrid()};
+
+function embed(u){
+  let m=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+  if(m)return `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0`;
+  m=u.match(/vimeo\.com\/(\d+)/);
+  if(m)return `https://player.vimeo.com/video/${m[1]}?autoplay=1`;
+  return null;
+}
+function openLb(i){
+  const p=PROJECTS[i],src=p.full||p.preview||p.poster;
+  let h="";
+  if(src){
+    if(p.type==="photo")h=`<img src="${src}" alt="${p.title}">`;
+    else if(embed(src))h=`<iframe src="${embed(src)}" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
+    else h=`<video src="${src}" controls autoplay playsinline></video>`;
+  }else h=`<p style="color:var(--mute)">Media coming soon.</p>`;
+  $("stage").innerHTML=h;
+  $("lbT").innerHTML=`<b>${p.title}</b>${p.brand} · ${p.year}${p.concept?`<div class="idea">The idea: ${p.concept}</div>`:""}${p.note?`<div>${p.note}</div>`:""}`;
+  $("lb").classList.add("on");
+}
+function closeLb(){$("lb").classList.remove("on");$("stage").innerHTML=""}
+$("lb").onclick=e=>{if(e.target.id==="lb"||e.target.className==="x")closeLb()};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
+
+drawFilters();drawGrid();
+</script>
+</body>
+</html>
